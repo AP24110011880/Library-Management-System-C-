@@ -1,0 +1,67 @@
+#include <stdio.h>
+
+struct Book {
+    int id;
+    char name[50];
+    int days;
+};
+
+// Sort books by days (ascending)
+void sortBooks(struct Book b[], int n) {
+    for(int i = 0; i < n-1; i++) {
+        for(int j = 0; j < n-i-1; j++) {
+            if(b[j].days > b[j+1].days) {
+                struct Book temp = b[j];
+                b[j] = b[j+1];
+                b[j+1] = temp;
+            }
+        }
+    }
+}
+
+// Greedy selection
+void selectBooks(struct Book b[], int n, int maxDays) {
+    int total = 0;
+
+    printf("\nSelected Books:\n");
+
+    for(int i = 0; i < n; i++) {
+        if(total + b[i].days <= maxDays) {
+            printf("ID:%d Name:%s Days:%d\n",
+                   b[i].id, b[i].name, b[i].days);
+            total += b[i].days;
+        }
+    }
+
+    printf("Total Days Used: %d\n", total);
+}
+
+int main() {
+    int n, maxDays;
+
+    printf("Enter number of books: ");
+    scanf("%d", &n);
+
+    struct Book b[n];
+
+    for(int i = 0; i < n; i++) {
+        printf("\nBook %d\n", i+1);
+
+        printf("Enter ID: ");
+        scanf("%d", &b[i].id);
+
+        printf("Enter Name: ");
+        scanf("%s", b[i].name);
+
+        printf("Enter Reading Days: ");
+        scanf("%d", &b[i].days);
+    }
+
+    printf("\nEnter total available days: ");
+    scanf("%d", &maxDays);
+
+    sortBooks(b, n);
+    selectBooks(b, n, maxDays);
+
+    return 0;
+}
